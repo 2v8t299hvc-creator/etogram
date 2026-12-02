@@ -9,12 +9,44 @@ function draw(character) {
   get('portrait').alt = name + 'の水彩イラスト';
   get('caption').textContent = name;
 }
+function showSupplementaryReadings(dates, dayStem) {
+  const container = get('supplementary-readings');
+  container.replaceChildren();
+  get('supplementary-note').textContent = !dates
+    ? '月柱・年柱は1900〜2100年の生年月日に対応しています。'
+    : dates.term ? dates.term + 'の節入り前後にあたるため、生まれた時刻によって結果が分かれます。' : '';
+  if (!dates) return;
+
+  const candidates = [dates.before, dates.after].filter(Boolean)
+    .map(date => supplementaryPillars(date, dayStem));
+  for (const [key, label] of [['month', '月柱・活動の場で出やすい面'], ['year', '年柱・人に伝わりやすい印象']]) {
+    const card = document.createElement('div');
+    const heading = document.createElement('h4');
+    heading.textContent = label;
+    card.append(heading);
+    const differs = candidates.length === 2 && candidates[0][key].pillar !== candidates[1][key].pillar;
+    const readings = differs ? candidates : candidates.slice(0, 1);
+    readings.forEach((candidate, index) => {
+      const reading = candidate[key];
+      const title = document.createElement('p');
+      const text = document.createElement('p');
+      const timing = differs ? (index === 0 ? '節入り前 ' : '節入り後 ') : '';
+      title.className = 'pillar-value';
+      title.textContent = timing + reading.pillar + ' ／ ' + reading.tenGod;
+      text.textContent = reading.text;
+      card.append(title, text);
+    });
+    container.append(card);
+  }
+}
+
 draw(ledger[0]);
 get('form').addEventListener('submit', event => {
   event.preventDefault();
+  const date = birth.value.split('-').map(Number);
   let character;
   try {
-    character = ledger[dayType(...birth.value.split('-').map(Number))];
+    character = ledger[dayType(...date)];
   } catch (error) {
     get('error').textContent = error.message;
     return;
@@ -37,6 +69,7 @@ get('form').addEventListener('submit', event => {
   get('reading-stem-reason').textContent = reading.stemReason;
   get('reading-god-reason').textContent = reading.godReason;
   get('reading-stage-reason').textContent = reading.stageReason;
+  showSupplementaryReadings(solarPillarDates(...date), basis.stem);
   get('basis').open = false;
   get('result').hidden = false;
   get('result').focus();

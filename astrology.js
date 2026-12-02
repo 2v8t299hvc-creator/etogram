@@ -108,3 +108,37 @@ function readDayPillar(basis) {
       + (basis.lifeStage === '病' ? '健康状態を示す言葉ではありません。' : ''),
   };
 }
+
+const supplementaryReadings = [
+  ['自分で進め方を決められる環境で力が出やすそう。','自分の考えを持つ人として印象に残りそう。'],
+  ['互いのやり方を持ち寄れるチームで刺激を受けそう。','仲間と関わるなかで行動力が伝わりそう。'],
+  ['楽しみながらつくる仕事で持ち味が出そう。','親しみやすさや、楽しむ姿勢が伝わりそう。'],
+  ['言葉や表現にひと工夫できる環境で力が出そう。','細かな違いに気づく感性が人の目に留まりそう。'],
+  ['人や情報が行き交う場所で、新しい縁を結べそう。','声をかけやすく、人をつなぐ印象を持たれそう。'],
+  ['段取りを組み、成果を積み重ねる場面で力が出そう。','丁寧な対応や約束を守る姿勢が伝わりそう。'],
+  ['決断してすぐに動ける場面で持ち味が出そう。','必要なときに頼れる、行動の早い人と映りそう。'],
+  ['役割や目標が明確な環境で力が出やすそう。','誠実さや落ち着きが、初対面でも伝わりそう。'],
+  ['気になることを掘り下げ、独自の工夫を試せそう。','ものの見方や発想の面白さが印象に残りそう。'],
+  ['学んだことを整理し、周りに伝える場で力が出そう。','物事を丁寧に受け止める姿勢が伝わりそう。'],
+];
+
+function supplementaryPillars(dateInfo, dayStem) {
+  const yearIndex = ((dateInfo.year - 4) % 60 + 60) % 60;
+  const yearStemIndex = yearIndex % 10;
+  const monthStemIndex = ((yearStemIndex % 5) * 2 + 2 + dateInfo.monthIndex) % 10;
+  const monthBranchIndex = (dateInfo.monthIndex + 2) % 12;
+  const dayIndex = heavenlyStems.indexOf(dayStem);
+  const makeReading = (stemIndex, branchIndex, readingIndex) => {
+    const elementDifference = (Math.floor(stemIndex / 2) - Math.floor(dayIndex / 2) + 5) % 5;
+    const polarityDifference = (stemIndex + dayIndex) % 2;
+    return {
+      pillar: heavenlyStems[stemIndex] + earthlyBranches[branchIndex],
+      tenGod: tenGods[elementDifference][polarityDifference],
+      text: supplementaryReadings[elementDifference * 2 + polarityDifference][readingIndex],
+    };
+  };
+  return {
+    month: makeReading(monthStemIndex, monthBranchIndex, 0),
+    year: makeReading(yearStemIndex, yearIndex % 12, 1),
+  };
+}

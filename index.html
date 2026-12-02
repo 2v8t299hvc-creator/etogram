@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>えとぐらむ。</title>
-<link rel="stylesheet" href="styles.css?v=day-reading">
+<link rel="stylesheet" href="styles.css?v=supplementary-pillars">
 <header>えとぐらむ。</header>
 <main>
 <div class="layout">
@@ -25,6 +25,11 @@
 <div><h3>きみの持ち味</h3><p id="reading-strength"></p></div>
 <div><h3>力を発揮しやすいとき</h3><p id="reading-conditions"></p></div>
 </div>
+<section class="supplementary">
+<h3>サブ属性</h3>
+<p id="supplementary-note"></p>
+<div id="supplementary-readings"></div>
+</section>
 <details id="basis">
 <summary>占いの根拠を見る</summary>
 <dl class="basis">
@@ -39,13 +44,13 @@
 <li id="reading-god-reason"></li>
 <li id="reading-stage-reason"></li>
 </ul>
-<p>占いでは、生まれた日の柱（日柱）から持ち味を読みます。</p>
+<p>占いでは、日柱から持ち味を読みます。月柱は節入り、年柱は立春で切り替えます。サブ属性には、月干・年干と日干との関係から出す通変星を使います。節入りは太陽の視黄経から概算し、日本時間で判定します。</p>
 <p>グレゴリオ暦の生年月日を使い、日本時間の午前0時に日干支が変わるものとして計算します。</p></details>
 </section>
 </div>
 </main>
 <script src="characters.js"></script>
-<script src="calendar.js"></script>
-<script src="astrology.js?v=day-reading"></script>
-<script src="app.js?v=day-reading"></script>
+<script src="calendar.js?v=supplementary-pillars"></script>
+<script src="astrology.js?v=supplementary-pillars"></script>
+<script src="app.js?v=supplementary-pillars"></script>
 </html>

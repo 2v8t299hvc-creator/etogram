@@ -36,3 +36,10 @@ summary{cursor:pointer}
 .basis dt{font-size:.82rem;color:#526350}
 .basis dd{margin:0;font-weight:700}
 @media(max-width:650px){.layout{grid-template-columns:1fr}.layout figure{max-width:26rem;margin-inline:auto}.fields>*{flex:1}.fields input{flex-basis:9rem}}
+
+.supplementary{margin-top:1.5rem}
+.supplementary h3,.supplementary h4{margin:0;color:var(--green);font-size:1.05rem}
+#supplementary-note:empty{display:none}
+#supplementary-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.85rem;margin-top:.65rem}
+#supplementary-readings>div{padding:1rem 1.15rem;background:#fffdf7;border:1px solid var(--line);border-radius:.75rem}
+.pillar-value{font-weight:700}
