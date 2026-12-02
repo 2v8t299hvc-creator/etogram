@@ -40,6 +40,10 @@ function showSupplementaryReadings(dates, dayStem) {
   }
 }
 
+const partnerBirth = get('partner-birth');
+partnerBirth.max = birth.max;
+let currentCharacter;
+
 draw(ledger[0]);
 get('form').addEventListener('submit', event => {
   event.preventDefault();
@@ -52,6 +56,9 @@ get('form').addEventListener('submit', event => {
     return;
   }
   get('error').textContent = '';
+  currentCharacter = character;
+  get('compatibility-result').hidden = true;
+  get('compatibility-error').textContent = '';
   draw(character);
   get('kanshi').textContent = character.kanshi;
   get('nickname').textContent = character.nickname
@@ -73,4 +80,33 @@ get('form').addEventListener('submit', event => {
   get('basis').open = false;
   get('result').hidden = false;
   get('result').focus();
+});
+
+partnerBirth.addEventListener('input', () => {
+  get('compatibility-result').hidden = true;
+  get('compatibility-error').textContent = '';
+});
+
+get('compatibility-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!currentCharacter) return;
+  let partner;
+  try {
+    partner = ledger[dayType(...partnerBirth.value.split('-').map(Number))];
+  } catch (error) {
+    get('compatibility-result').hidden = true;
+    get('compatibility-error').textContent = error.message;
+    return;
+  }
+  get('compatibility-error').textContent = '';
+  const reading = readCompatibility(currentCharacter.kanshi, partner.kanshi);
+  get('compatibility-pair').textContent = currentCharacter.nickname + '（' + currentCharacter.kanshi + '） × '
+    + partner.nickname + '（' + partner.kanshi + '）';
+  get('compatibility-strength').textContent = reading.strength;
+  get('compatibility-advice').textContent = reading.advice;
+  get('compatibility-elements').textContent = reading.elements;
+  get('compatibility-branches').textContent = reading.branches;
+  get('compatibility-basis').open = false;
+  get('compatibility-result').hidden = false;
+  get('compatibility-result').focus();
 });

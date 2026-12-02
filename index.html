@@ -46,11 +46,31 @@
 </ul>
 <p>占いでは、日柱から持ち味を読みます。月柱は節入り、年柱は立春で切り替えます。サブ属性には、月干・年干と日干との関係から出す通変星を使います。節入りは太陽の視黄経から概算し、日本時間で判定します。</p>
 <p>グレゴリオ暦の生年月日を使い、日本時間の午前0時に日干支が変わるものとして計算します。</p></details>
+<section class="supplementary" aria-labelledby="compatibility-title">
+<h3 id="compatibility-title">ふたりの相性</h3>
+<form id="compatibility-form">
+<label for="partner-birth">相手の生年月日</label>
+<div class="fields"><input id="partner-birth" type="date" min="0001-01-01" required><button type="submit">相性を見る</button></div>
+<p id="compatibility-error" role="alert"></p>
+</form>
+<div id="compatibility-result" hidden tabindex="-1" aria-live="polite" aria-atomic="true">
+<p id="compatibility-pair" class="pillar-value"></p>
+<div class="reading">
+<div><h3>うまくいきやすいところ</h3><p id="compatibility-strength"></p></div>
+<div><h3>すれ違ったときのヒント</h3><p id="compatibility-advice"></p></div>
+</div>
+<details id="compatibility-basis"><summary>相性の読み方を見る</summary>
+<p id="compatibility-elements"></p>
+<p id="compatibility-branches"></p>
+<p>ふたりの日柱から、日干の五行と日支の関係を読みます。</p>
+</details>
+</div>
+</section>
 </section>
 </div>
 </main>
 <script src="characters.js?v=character-nicknames"></script>
 <script src="calendar.js?v=supplementary-pillars"></script>
-<script src="astrology.js?v=supplementary-pillars"></script>
-<script src="app.js?v=supplementary-pillars"></script>
+<script src="astrology.js?v=compatibility"></script>
+<script src="app.js?v=compatibility"></script>
 </html>

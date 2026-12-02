@@ -142,3 +142,37 @@ function supplementaryPillars(dateInfo, dayStem) {
     year: makeReading(yearStemIndex, yearIndex % 12, 1),
   };
 }
+
+const elementPairReadings = {
+  同じ五行: ['似た感覚を持ちやすく、好みやこだわりを共有すると距離が縮まりそう。','似ているところがあっても、相手も同じ気持ちだと決めつけずに聞いてみて。'],
+  相生: ['片方の得意なことが、もう片方の力を自然に引き出しそう。','支える役がいつも片方に偏っていたら、「今は何を手伝ってほしい？」と確かめてみて。'],
+  相剋: ['違う見方があるからこそ、一人では気づきにくい選択肢が見つかりそう。','意見が割れたときは、結論を急ぐ前に、お互いが何を大事にしているか一つずつ話してみて。'],
+};
+const branchPairReadings = {
+  同じ日支: '慣れ親しんだ過ごし方に、共通点を見つけやすそう。',
+  六合: '二人で小さな習慣を作ると、息が合いやすそう。',
+  六冲: '動くタイミングが違ったら、相手のペースも聞いてみて。',
+};
+const sixBranchPairs = ['子丑', '寅亥', '卯戌', '辰酉', '巳申', '午未'];
+
+function readCompatibility(first, second) {
+  const [firstStem, firstBranch] = first;
+  const [secondStem, secondBranch] = second;
+  const firstElement = Math.floor(heavenlyStems.indexOf(firstStem) / 2);
+  const secondElement = Math.floor(heavenlyStems.indexOf(secondStem) / 2);
+  const distance = Math.abs(firstElement - secondElement);
+  const relation = distance === 0 ? '同じ五行' : distance === 1 || distance === 4 ? '相生' : '相剋';
+  const [strength, advice] = elementPairReadings[relation];
+  const branchDistance = Math.abs(earthlyBranches.indexOf(firstBranch) - earthlyBranches.indexOf(secondBranch));
+  let branchRelation = '';
+  if (branchDistance === 0) branchRelation = '同じ日支';
+  else if (branchDistance === 6) branchRelation = '六冲';
+  else if (sixBranchPairs.some(pair => pair.includes(firstBranch) && pair.includes(secondBranch))) branchRelation = '六合';
+
+  return {
+    strength: strength + (branchRelation && branchRelation !== '六冲' ? branchPairReadings[branchRelation] : ''),
+    advice: advice + (branchRelation === '六冲' ? branchPairReadings[branchRelation] : ''),
+    elements: '日干の五行は ' + elements[firstElement] + 'と' + elements[secondElement] + '（' + relation + '）。',
+    branches: '日支は ' + firstBranch + 'と' + secondBranch + (branchRelation ? '（' + branchRelation + '）' : '') + '。',
+  };
+}
