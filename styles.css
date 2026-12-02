@@ -1,0 +1,32 @@
+:root{color-scheme:light;--ink:#303c2c;--green:#426346;--paper:#faf7ee;--line:#deded0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.75 "Hiragino Sans","Yu Gothic",sans-serif}
+header{max-width:66rem;margin:auto;padding:1.25rem clamp(1.2rem,5vw,3rem);border-bottom:1px solid var(--line);font-weight:800;letter-spacing:.09em}
+main{max-width:66rem;margin:auto;padding:clamp(1.5rem,5vw,4rem) clamp(1.2rem,5vw,3rem)}
+.layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.4rem,5vw,4rem)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif}
+h1{font-size:clamp(2.15rem,5vw,4.2rem);line-height:1.23;margin-bottom:.8rem}
+p{margin:.55rem 0}
+form{margin-top:1.75rem}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+.fields{display:flex;flex-wrap:wrap;gap:.65rem}
+input,button{font:inherit;border-radius:.6rem;padding:.65rem .9rem;min-height:48px}
+input{min-width:0;max-width:100%;background:#fffdf7;border:1px solid #8d9686;color:var(--ink)}
+button{border:0;background:var(--green);color:white;cursor:pointer;font-weight:700}
+button:hover{background:#304b34}
+:focus-visible{outline:3px solid #946437;outline-offset:3px}
+img{display:block;width:100%;height:auto;border-radius:1.2rem}
+figure{position:relative}
+figcaption{margin-top:.6rem;text-align:center;color:#526350;font-size:.9rem}
+#result{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.4rem;scroll-margin:1rem}
+#kanshi{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.1}
+#nickname{font-size:1.18rem;font-weight:700}
+#error{color:#9a352d}
+details{margin-top:1.15rem}
+summary{cursor:pointer}
+.basis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.65rem;margin:1rem 0}
+.basis div{padding:.55rem .7rem;background:#fffdf7;border:1px solid var(--line);border-radius:.55rem}
+.basis dt{font-size:.82rem;color:#526350}
+.basis dd{margin:0;font-weight:700}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.layout figure{max-width:26rem;margin-inline:auto}.fields>*{flex:1}.fields input{flex-basis:9rem}}
